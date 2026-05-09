@@ -1,0 +1,51 @@
+﻿@model ConsumoApiIA_MVC.Models.Pokemon
+
+@{
+    ViewBag.Title = "Consumo de PokéAPI";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Pokedex</h2>
+    <div class="row justify-content-center mb-4">
+        <div class="col-12 col-sm-10 col-md-8 col-lg-6">
+            <form action="/Pokemon/Index" method="get">
+                <div class="input-group shadow-sm mx-auto w-100 search-max">
+                    <input type="text" name="buscar" class="form-control" placeholder="Escribe el nombre" required>
+                    <button type="submit" class="btn btn-success">Buscar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger text-center">
+                @ViewBag.Error
+            </div>
+        }
+        else if (Model != null)
+        {
+            <div class="col-md-4">
+                <div class="card shadow-sm text-center">
+                    <img src="@Model.Imagenes.ImagenFrontal" class="card-img-top w-50 mx-auto mt-3" alt="@Model.Name">
+                    <div class="card-body">
+                        <h3 class="card-title text-capitalize text-primary">@Model.Name</h3>
+                        <hr />
+                        <p class="card-text">
+                            <strong>Altura:</strong> @Model.Height decímetros<br />
+                            <strong>Peso:</strong> @Model.Weight hectogramos
+                        </p>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info text-center">
+                Cargando información del Pokémon...
+            </div>
+        }
+    </div>
+</div>
+
